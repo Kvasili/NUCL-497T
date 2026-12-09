@@ -1,6 +1,6 @@
 # NUCL 497T – The Fundamentals of Artificial and Natural Intelligence (Fall 2026)
 
-AI Course Development 2026, Deliverable 3: standalone course summary.
+AI Course Development 2026 - standalone summary
 Instructors: Lefteri H. Tsoukalas (tsoukala@purdue.edu) and Konstantinos Vasili (vasilik@purdue.edu).
 
 ## How to open
