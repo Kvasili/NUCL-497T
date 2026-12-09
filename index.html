@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUCL 497T – The Fundamentals of Artificial and Natural Intelligence · Course Summary (Fall 2026)</title>
+<style>
+:root{--ink:#1d232b;--muted:#5d6876;--line:#dfe3e8;--bg:#f6f5f1;--card:#fff;--gold:#cfb991;--gold-d:#8e6f3e;--accent:#0b6e75;--accent-l:#e3f1f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+body,h1,h2,h3{font-variant-numeric:lining-nums}
+header.hero{background:#111;color:#fff;padding:48px 24px 40px;border-bottom:6px solid var(--gold)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero .kicker{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;font-weight:600}
+.hero h1{font:700 2.3rem/1.2 Charter,"Bitstream Charter","Times New Roman",serif;font-variant-numeric:lining-nums;margin:.3em 0 .2em}
+.hero p{margin:.2em 0;color:#d6d6d6}
+.people{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:20px}
+.person{border-left:3px solid var(--gold);padding-left:12px}
+.person b{display:block;color:#fff}.person a{color:var(--gold)}.person span{color:#bbb;font-size:.9rem}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:32px;max-width:1180px;margin:0 auto;padding:32px 24px 64px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:.92rem}
+nav.toc h2{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav.toc li a{display:block;padding:5px 12px;color:var(--ink);text-decoration:none;margin-left:-2px;border-left:2px solid transparent}
+nav.toc li a:hover{border-left-color:var(--gold-d);color:var(--gold-d)}
+main section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 32px;margin-bottom:28px}
+main h2{font:700 1.55rem/1.25 Charter,"Bitstream Charter","Times New Roman",serif;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--gold)}
+main h3{font-size:1.08rem;margin:18px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 4px}
+.stat{background:var(--bg);border-radius:8px;padding:14px 16px}
+.stat b{display:block;font:700 1.9rem/1 Charter,"Times New Roman",serif;color:var(--gold-d)}.stat span{color:var(--muted);font-size:.88rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+thead th{background:#faf8f3;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.num{font-weight:700;color:var(--gold-d);width:56px}
+tr.milestone td{background:var(--accent-l)}
+.ch{display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);background:var(--accent-l);border-radius:4px;padding:1px 6px;margin-right:6px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:2px 2px 2px 0;color:var(--ink);background:#fff}
+.pill:hover{border-color:var(--gold-d)}.hwpill{background:#fbf6ec;border-color:#e6d6b5}
+.muted{color:var(--muted)}
+.weights{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0}
+.weight{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.weight b{font:700 1.5rem Charter,"Times New Roman",serif;color:var(--accent)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.bar span:nth-child(1){background:var(--accent)}.bar span:nth-child(2){background:#3d9aa1}.bar span:nth-child(3){background:#7cbfc4}.bar span:nth-child(4){background:var(--gold)}
+.policy{border-left:4px solid var(--gold);background:#fcfaf5;padding:14px 20px;border-radius:0 8px 8px 0}
+.policy p{margin:.5em 0}
+.note{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column}
+.card h3{margin:8px 0 6px;font-size:1rem}
+.card ul{margin:0 0 10px;padding-left:18px;font-size:.88rem;color:#333;flex:1}
+.card-top{display:flex;gap:6px}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#111;color:var(--gold);border-radius:4px;padding:2px 7px}
+.tag-ch{background:var(--accent-l);color:var(--accent)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82rem}
+a.file{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.88rem;border:1px solid var(--line);border-radius:6px;padding:4px 10px 4px 4px;color:var(--ink);background:#fff;margin:0 8px 6px 0}
+a.file:hover{border-color:var(--gold-d)}
+.ext{font-size:.66rem;font-weight:800;color:#fff;border-radius:3px;padding:2px 5px;background:#666}
+.ext-docx,.ext-doc{background:#2b579a}.ext-pptx{background:#c43e1c}.ext-pdf{background:#b30b00}
+details.hw{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#fff}
+details.hw summary{cursor:pointer;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;list-style:none}
+details.hw summary::-webkit-details-marker{display:none}
+details.hw summary::before{content:"▸";color:var(--gold-d);margin-right:8px}
+details.hw[open] summary::before{content:"▾"}
+.hw-title{font-weight:700;flex:1}.hw-meta{color:var(--muted);font-size:.88rem}
+.hw-body{padding:4px 18px 14px;border-top:1px solid var(--line)}
+.files{margin:12px 0 6px}
+ol.probs{padding-left:0;list-style:none;margin:0}
+ol.probs li{padding:10px 0;border-bottom:1px dashed var(--line)}
+ol.probs li:last-child{border-bottom:0}
+.prob{font-size:.93rem}
+.chips{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.76rem;background:var(--bg);border-radius:4px;padding:2px 8px;color:#444}.chip b{color:var(--accent)}
+.changes th[scope=row]{width:18%;font-weight:700}
+.crit{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 16px}
+.crit div{background:var(--bg);border-radius:6px;padding:10px 12px;font-size:.9rem}.crit b{color:var(--gold-d);font-size:1.1rem;display:block}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 24px 40px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav.toc{position:static}.stats,.weights,.crit{grid-template-columns:1fr 1fr}}
+@media print{nav.toc{display:none}.layout{display:block}details.hw{break-inside:avoid}details.hw>*{display:block}main section{border:0}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="kicker">Purdue University · School of Nuclear Engineering · Fall 2026</div>
+  <h1>NUCL 497T: The Fundamentals of Artificial and Natural Intelligence</h1>
+  <p>AI Course Development 2026</p>
+  <div class="people">
+    <div class="person"><b>Lefteri H. Tsoukalas, Ph.D.</b><span>Lead instructor · Lambertus 5278 · </span><a href="mailto:tsoukala@purdue.edu">tsoukala@purdue.edu</a></div>
+    <div class="person"><b>Konstantinos Vasili, Ph.D.</b><span>Instructor · Potter 336 · </span><a href="mailto:vasilik@purdue.edu">vasilik@purdue.edu</a></div>
+  </div>
+</div></header>
+
+<div class="layout">
+<nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol>
+  <li><a href="#overview">1. Course information</a></li>
+  <li><a href="#syllabus">2. Syllabus</a></li>
+  <li><a href="#ai-policy">3. AI policy</a></li>
+  <li><a href="#schedule">4. Schedule</a></li>
+  <li><a href="#lectures">5. Lecture modules</a></li>
+  <li><a href="#homework">6. Homework and rubrics</a></li>
+  <li><a href="#project">7. Group project</a></li>
+  <li><a href="#ai-integration">8. How AI was integrated</a></li>
+  <li><a href="#ai-tools">9. AI tools</a></li>
+</ol></nav>
+
+<main>
+<section id="overview">
+  <h2>1. Course information</h2>
+  <p><strong>Aims and scope.</strong> To “look under the hood of AI”: learn how it works, and become familiar with key AI technologies and the methods and techniques used in machine learning. Students then use AI and machine learning to advance solutions across engineering domains, including nuclear applications.</p>
+  <div class="stats">
+    <div class="stat"><b>14</b><span>weekly topics, one per book chapter</span></div>
+    <div class="stat"><b>23</b><span>lecture modules with speaker notes</span></div>
+    <div class="stat"><b>7</b><span>homework sets (41 problems) with rubrics</span></div>
+    <div class="stat"><b>1</b><span>group ML project</span></div>
+  </div>
+  <p><strong>Textbook.</strong> L.H. Tsoukalas, <em>The Fundamentals of Natural and Artificial Intelligence: An AI-ML Primer</em>, Cognella Academic Publishing, San Diego, 2026.</p>
+  <p><strong>Prerequisites.</strong> Calculus 1 and 2, or consent of the instructor. <span class="note">The course is planned to be listed as NUCL 275, bringing a simplified version of NUCL 575 (Neural Approaches in Engineering) to sophomores.</span></p>
+</section>
+
+<section id="syllabus">
+  <h2>2. Syllabus</h2>
+  <h3>Course requirements and grading</h3>
+  <div class="bar" aria-hidden="true"><span style="width:20%"></span><span style="width:20%"></span><span style="width:20%"></span><span style="width:40%"></span></div>
+  <div class="weights">
+    <div class="weight"><b>20%</b><br><strong>Homework.</strong> Several homework sets (8–10), mostly problems from the book, to build AI-ML skills and understanding of how AI works.</div>
+    <div class="weight"><b>20%</b><br><strong>Project proposal.</strong> Each group submits a proposal that states the problem, the data and the planned approach. This checks that students can frame an AI-ML problem clearly before building a solution.</div>
+    <div class="weight"><b>20%</b><br><strong>Initial results.</strong> Each group submits a report with initial results from its own data and model, plus a plan for completing the project. This checks that students can apply AI-ML methods and interpret the outcomes.</div>
+    <div class="weight"><b>40%</b><br><strong>Final project.</strong> Group project on an AI topic, with a final presentation and a final report.</div>
+  </div>
+  <p><strong>Grade scale.</strong> &gt;95% A+, 90–95% A, 85–90% A−; similarly 70–85% B+, B, B−; 55–70% C; 50–55% D; &lt;50% F.</p>
+  <p><a class="file" href="course-info-syllabus.doc"><span class="ext ext-doc">DOC</span>Full syllabus (Word)</a></p>
+</section>
+
+<section id="ai-policy">
+  <h2>3. Artificial Intelligence Use Policy</h2>
+  <p>AI use is <strong>permitted and encouraged as a learning aid</strong>. The line between approved use and academic dishonesty is understanding and disclosure: AI may tutor, explain and check, but the submitted work must be the student's own, understood, and cited.</p>
+  <div class="policy"><p><strong>Permitted use.</strong> You may use any generative-AI platform as a learning aid for this homework. AI may be used as a personal, always-available tutor: ask it questions, request explanations, seek feedback on your reasoning, or use it to check your understanding.</p><p><strong>Your responsibility.</strong> You must understand the material and produce your own submission. Do not merely copy an AI-generated solution. You are responsible for checking all reasoning, calculations, graphs, and matrix representations included in your work.</p><p><strong>Citation and disclosure.</strong> If you use AI, cite it appropriately in your submission. State the platform used, the date accessed, the prompt or a concise description of what you asked, and how you used its response. Place this information in an AI Use Note at the end of your homework.</p><p><strong>Reflection.</strong> If you use AI, include a brief reflection describing your experience: how useful it was, any constraints or problems you encountered, and how you evaluated its response. You are encouraged to compare your manual solution with the solution or feedback provided by the AI and explain any differences.</p><p><strong>Academic integrity.</strong> AI assistance is allowed only when it supports learning. Submitting AI output as your own work without understanding it or without appropriate citation is not permitted.</p>
+  <p><strong>Suggested AI Use Note format:</strong> Platform and date | Question or prompt | How the response was used | Brief reflection and comparison with your manual work.</p></div>
+</section>
+
+<section id="schedule">
+  <h2>4. Schedule</h2>
+  <p class="note">Each week follows one chapter of the textbook. Click a lecture or homework to jump to it.</p>
+  <table class="sched"><thead><tr><th>Week</th><th>Chapter and topic</th><th>Lectures</th><th>Homework</th></tr></thead><tbody><tr><td class="num">1</td><td><span class="ch">Ch. 1</span> The AI/ML Revolution: Hype, Reality, and Human Aspirations</td><td><a class="pill" href="#lec1">L1</a> <a class="pill" href="#lec2">L2</a></td><td><a class="pill hwpill" href="#hw1">HW1</a></td></tr><tr><td class="num">2</td><td><span class="ch">Ch. 2</span> Intelligence in Nature: From Simple Systems to Complex Minds</td><td><a class="pill" href="#lec3">L3</a> <a class="pill" href="#lec4">L4</a></td><td><a class="pill hwpill" href="#hw2">HW2</a></td></tr><tr><td class="num">3</td><td><span class="ch">Ch. 3</span> Defining Intelligence: A Philosophical Journey for Humans and Machines</td><td><a class="pill" href="#lec5">L5</a> <a class="pill" href="#lec6">L6</a></td><td><span class=muted>—</span></td></tr><tr><td class="num">4</td><td><span class="ch">Ch. 4</span> Data: The Fuel and Foundation of AI</td><td><a class="pill" href="#lec7">L7</a> <a class="pill" href="#lec8">L8</a></td><td><span class=muted>—</span></td></tr><tr class="milestone"><td>—</td><td colspan="3"><a href="#project"><strong>Project proposals (due October 31)</strong></a></td></tr><tr><td class="num">5</td><td><span class="ch">Ch. 5</span> Unpacking Learning Paradigms: The Recipes for Machine Learning</td><td><a class="pill" href="#lec9">L9</a> <a class="pill" href="#lec10">L10</a></td><td><a class="pill hwpill" href="#hw3">HW3</a> <a class="pill hwpill" href="#hw4">HW4</a></td></tr><tr><td class="num">6</td><td><span class="ch">Ch. 6</span> Neural Networks and Deep Learning: Brain-Inspired Computation</td><td><a class="pill" href="#lec11">L11</a> <a class="pill" href="#lec12">L12</a></td><td><a class="pill hwpill" href="#hw5">HW5</a></td></tr><tr><td class="num">7</td><td><span class="ch">Ch. 7</span> Evolutionary Algorithms: Learning from Natural Selection</td><td><a class="pill" href="#lec13">L13</a> <a class="pill" href="#lec14">L14</a></td><td><a class="pill hwpill" href="#hw6">HW6</a></td></tr><tr><td class="num">8</td><td><span class="ch">Ch. 8</span> Bio-Inspired Robotics and Embodied AI</td><td><a class="pill" href="#lec15">L15</a></td><td><a class="pill hwpill" href="#hw7">HW7</a></td></tr><tr><td class="num">9</td><td><span class="ch">Ch. 9</span> Neuroscience for AI: Inspirations for Next-Generation AI</td><td><a class="pill" href="#lec16">L16</a> <a class="pill" href="#lec17">L17</a></td><td><span class=muted>—</span></td></tr><tr class="milestone"><td>—</td><td colspan="3"><a href="#project"><strong>Project initial results (due November 17)</strong></a></td></tr><tr><td class="num">10</td><td><span class="ch">Ch. 10</span> Natural Language Processing: Teaching Machines to Speak and Understand</td><td><a class="pill" href="#lec18">L18</a> <a class="pill" href="#lec19">L19</a></td><td><span class=muted>—</span></td></tr><tr><td class="num">11</td><td><span class="ch">Ch. 11</span> Logic, Reasoning, and Knowledge Representation in AI</td><td><a class="pill" href="#lec20">L20</a></td><td><span class=muted>—</span></td></tr><tr><td class="num">12</td><td><span class="ch">Ch. 12</span> Social Intelligence and Human-AI Interaction</td><td><a class="pill" href="#lec21">L21</a></td><td><span class=muted>—</span></td></tr><tr><td class="num">13</td><td><span class="ch">Ch. 13</span> AI Across Disciplines: Impact and Applications</td><td><a class="pill" href="#lec22">L22</a></td><td><span class=muted>—</span></td></tr><tr><td class="num">14</td><td><span class="ch">Ch. 14</span> The Future of Intelligence: Challenges and Opportunities</td><td><a class="pill" href="#lec23">L23</a></td><td><span class=muted>—</span></td></tr><tr class="milestone"><td>—</td><td colspan="3"><a href="#project"><strong>Project presentations</strong></a></td></tr></tbody></table>
+</section>
+
+<section id="lectures">
+  <h2>5. Lecture modules</h2>
+  <p>All 23 lectures are PowerPoint decks with speaker notes on the slides, so another instructor can teach from them. Several close with a “Why a nuclear engineer should care” slide that links the topic to reactor operation and licensing.</p>
+  <div class="grid"><article class="card" id="lec1">
+  <div class="card-top"><span class="tag">Lecture 1</span><span class="tag tag-ch">Chapter 1</span></div>
+  <h3>The AI/ML Revolution</h3>
+  <ul><li>What is intelligence: natural vs. artificial</li><li>A brief history of AI, from dreams to deep learning</li><li>Why now: data, hardware and algorithms</li><li>Common misconceptions about AI/ML</li><li>AI as a tool vs. the pursuit of AGI</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/AI_Primer_Ch1_Slides%20Lecture%201%20Aug%2025%202026.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">20 slides · speaker notes</span></div>
+</article><article class="card" id="lec2">
+  <div class="card-top"><span class="tag">Lecture 2</span><span class="tag tag-ch">Chapter 1</span></div>
+  <h3>Connectivity, Memory and Graphs</h3>
+  <ul><li>Example 1.1 revisited</li><li>Example 1.2: using connectivity to strengthen memory</li><li>Memorization strength M and fully connected graphs</li><li>Directed graphs and matrix representations</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/AI_Primer_Ch1_Lecture%202%20LHT.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">16 slides · speaker notes</span></div>
+</article><article class="card" id="lec3">
+  <div class="card-top"><span class="tag">Lecture 3</span><span class="tag tag-ch">Chapter 2</span></div>
+  <h3>Neurons and the RC Membrane Model</h3>
+  <ul><li>Biomimicry: learning from biology for AI</li><li>Neurons and neural networks</li><li>RC circuit models of the membrane (Figure 2.7)</li><li>Examples 2.1 and 2.2: time constants and resting potential</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/AI_Primer_Ch2_Lecture%203%20Sept%201%202026.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">23 slides · speaker notes</span></div>
+</article><article class="card" id="lec4">
+  <div class="card-top"><span class="tag">Lecture 4</span><span class="tag tag-ch">Chapter 2</span></div>
+  <h3>Plasticity, POSETs and Collective Intelligence</h3>
+  <ul><li>Plasticity and adaptation</li><li>Examples 2.3 and 2.4: neurons separating linear and nonlinear classes</li><li>Example 2.5: partially ordered sets and Hasse diagrams</li><li>Swarms, colonies and ecosystems</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/AI_Primer_Ch2_Lecture%204%20Sept%203%202026.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">22 slides · speaker notes</span></div>
+</article><article class="card" id="lec5">
+  <div class="card-top"><span class="tag">Lecture 5</span><span class="tag tag-ch">Chapter 3</span></div>
+  <h3>Can Machines Think?</h3>
+  <ul><li>The Turing test and its limitations</li><li>Facets of intelligence</li><li>The black-box problem: understanding vs. prediction</li><li>Explainable AI (XAI)</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/AI_Primer_Ch3_Lect%205%20Sept%208%202026.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">18 slides · speaker notes</span></div>
+</article><article class="card" id="lec6">
+  <div class="card-top"><span class="tag">Lecture 6</span><span class="tag tag-ch">Chapter 3</span></div>
+  <h3>Consciousness and the Mind–Machine Debate</h3>
+  <ul><li>Consciousness and the hard problem</li><li>Multiple drafts and neurobiological views</li><li>Early philosophical debates, from antiquity to the 20th century</li><li>What it means for engineers</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/AI_Primer_Ch3_Lect%206%20Sept%208%202026.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">20 slides · speaker notes</span></div>
+</article><article class="card" id="lec7">
+  <div class="card-top"><span class="tag">Lecture 7</span><span class="tag tag-ch">Chapter 4</span></div>
+  <h3>Data, Scalars, Vectors and Tensors</h3>
+  <ul><li>The centrality of data: sources, scale, composition</li><li>Scalars, vectors, matrices and tensors</li><li>Tensor operations with worked examples</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/AI_Primer_Ch4%20Lect%207%20Sept%2015%202026.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">20 slides · speaker notes</span></div>
+</article><article class="card" id="lec8">
+  <div class="card-top"><span class="tag">Lecture 8</span><span class="tag tag-ch">Chapter 4</span></div>
+  <h3>Data Types, Preprocessing and Bias</h3>
+  <ul><li>Structured, unstructured, time-series, image and text data</li><li>Data collection and preprocessing: garbage in, garbage out</li><li>Understanding and addressing data bias</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/AI_Primer_Ch4%20Lect%208%20Sept%2017%202026.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">21 slides · speaker notes</span></div>
+</article><article class="card" id="lec9">
+  <div class="card-top"><span class="tag">Lecture 9</span><span class="tag tag-ch">Chapter 5</span></div>
+  <h3>Supervised Learning and Backpropagation</h3>
+  <ul><li>Learning from labeled examples: regression and classification</li><li>Activation functions and how weights change</li><li>The backpropagation algorithm, derived step by step</li><li>Worked example of weight updates</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/AI_Primer_Ch5%20Lect%209%20Sept%2022%202026.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">19 slides · speaker notes</span></div>
+</article><article class="card" id="lec10">
+  <div class="card-top"><span class="tag">Lecture 10</span><span class="tag tag-ch">Chapter 5</span></div>
+  <h3>Unsupervised and Reinforcement Learning</h3>
+  <ul><li>Self-organizing maps: competition and self-organization</li><li>Reinforcement learning: the agent–environment loop</li><li>Biological basis of reward learning</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/AI_Primer_Ch5%20Lect%2010%20Sept%2024%202026.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">18 slides · speaker notes</span></div>
+</article><article class="card" id="lec11">
+  <div class="card-top"><span class="tag">Lecture 11</span><span class="tag tag-ch">Chapter 6</span></div>
+  <h3>From Neurons to Deep Networks</h3>
+  <ul><li>Perceptron, ADALINE and the XOR problem</li><li>Layers, weights, biases and activation functions</li><li>Why ReLU replaced the sigmoid; softmax</li><li>Why “deep”: hierarchical representations</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_11_Ch6_Neurons_to_Deep_Networks.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">17 slides · speaker notes</span></div>
+</article><article class="card" id="lec12">
+  <div class="card-top"><span class="tag">Lecture 12</span><span class="tag tag-ch">Chapter 6</span></div>
+  <h3>Architectures and Learned Representations</h3>
+  <ul><li>Convolution and pooling (CNNs)</li><li>Recurrent networks and fading memory</li><li>Transformers and self-attention</li><li>Learning representations</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_12_Ch6_Architectures_Representations%20%281%29.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">17 slides · speaker notes</span></div>
+</article><article class="card" id="lec13">
+  <div class="card-top"><span class="tag">Lecture 13</span><span class="tag tag-ch">Chapter 7</span></div>
+  <h3>Evolutionary Algorithms I</h3>
+  <ul><li>Evolution as a search algorithm</li><li>Selection, crossover and mutation</li><li>The fitness function</li><li>Example 7.1: minimizing a parabola with a GA</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture13_Ch7_Evolutionary_Algorithms_I%20%281%29.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">22 slides · speaker notes</span></div>
+</article><article class="card" id="lec14">
+  <div class="card-top"><span class="tag">Lecture 14</span><span class="tag tag-ch">Chapter 7</span></div>
+  <h3>Evolutionary Algorithms II</h3>
+  <ul><li>Genetic programming</li><li>Stigmergy, ant colony and particle swarm optimization</li><li>Design, scheduling and robotic-control applications</li><li>Evolving neural networks (GANN)</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture14_Ch7_Evolutionary_Algorithms_II.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">21 slides · speaker notes</span></div>
+</article><article class="card" id="lec15">
+  <div class="card-top"><span class="tag">Lecture 15</span><span class="tag tag-ch">Chapter 8</span></div>
+  <h3>Bio-Inspired Robotics and Embodied AI</h3>
+  <ul><li>Locomotion, sensing and manipulation</li><li>Soft robotics: materials and actuation</li><li>Embodiment and grounding</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_15_Ch8_Bio-Inspired_Robotics_and_Embodied_AI.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">15 slides · speaker notes</span></div>
+</article><article class="card" id="lec16">
+  <div class="card-top"><span class="tag">Lecture 16</span><span class="tag tag-ch">Chapter 9</span></div>
+  <h3>Reverse Engineering the Brain</h3>
+  <ul><li>Lessons from lesions: Sacks and Luria</li><li>Hierarchy, specialization and feedback in the brain</li><li>Learning and memory systems as blueprints for AI</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_16_Ch9_Reverse_Engineering_the_Brain%20%281%29.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">14 slides · speaker notes</span></div>
+</article><article class="card" id="lec17">
+  <div class="card-top"><span class="tag">Lecture 17</span><span class="tag tag-ch">Chapter 9</span></div>
+  <h3>Spiking Networks and Neuromorphic Computing</h3>
+  <ul><li>Leaky integrate-and-fire neurons; Example 9.1</li><li>Neuromorphic hardware</li><li>Continual learning and predictive coding</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_17_Ch9_Spiking_Networks_Neuromorphic_Computing_and_Beyond_Deep_Learning%20%281%29.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">18 slides · speaker notes</span></div>
+</article><article class="card" id="lec18">
+  <div class="card-top"><span class="tag">Lecture 18</span><span class="tag tag-ch">Chapter 10</span></div>
+  <h3>Language, Memory and Word Embeddings</h3>
+  <ul><li>Language, time and memory</li><li>Semantic compression (Examples 10.1, 10.2)</li><li>Rule-based and statistical NLP</li><li>Word embeddings</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_18_Ch10_Language_Memory_and_Word_Embeddings.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">18 slides · speaker notes</span></div>
+</article><article class="card" id="lec19">
+  <div class="card-top"><span class="tag">Lecture 19</span><span class="tag tag-ch">Chapter 10</span></div>
+  <h3>Transformers and Large Language Models</h3>
+  <ul><li>Self-attention: query, key and value</li><li>Positional encoding</li><li>How LLMs are trained; capabilities and failures</li><li>LLMs in a licensed nuclear industry</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_19_Ch10_Transformers_and_Large_Language_Models.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">15 slides · speaker notes</span></div>
+</article><article class="card" id="lec20">
+  <div class="card-top"><span class="tag">Lecture 20</span><span class="tag tag-ch">Chapter 11</span></div>
+  <h3>Logic, Reasoning and Knowledge Representation</h3>
+  <ul><li>Fuzzy sets and fuzzy rules</li><li>Knowledge graphs and ontologies</li><li>Probabilistic reasoning and Bayesian networks</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_20_Ch11_Logic_Reasoning_and_Knowledge_Representation.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">18 slides · speaker notes</span></div>
+</article><article class="card" id="lec21">
+  <div class="card-top"><span class="tag">Lecture 21</span><span class="tag tag-ch">Chapter 12</span></div>
+  <h3>Social Intelligence and Human–AI Interaction</h3>
+  <ul><li>Perceiving emotion, intent and attention</li><li>Empathy and trust</li><li>AI in education</li><li>The control room as a social system</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_21_Ch12_Social_Intelligence_and_Human-AI_Interaction.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">15 slides · speaker notes</span></div>
+</article><article class="card" id="lec22">
+  <div class="card-top"><span class="tag">Lecture 22</span><span class="tag tag-ch">Chapter 13</span></div>
+  <h3>AI Across Disciplines</h3>
+  <ul><li>AlphaFold and drug discovery</li><li>Digital twins and physics-informed neural networks (PUR-1)</li><li>Forecasting, finance and smart cities</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_22_Ch13_AI_Across_Disciplines.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">19 slides · speaker notes</span></div>
+</article><article class="card" id="lec23">
+  <div class="card-top"><span class="tag">Lecture 23</span><span class="tag tag-ch">Chapter 14</span></div>
+  <h3>The Future of Intelligence</h3>
+  <ul><li>Open problems on the way to AGI</li><li>Causal and explainable AI</li><li>Bias, privacy, accountability and governance</li><li>AI and the future of work</li></ul>
+  <div class="card-foot"><a class="file" href="lectures/Lecture_23_Ch14_The_Future_of_Intelligence.pptx"><span class="ext ext-pptx">PPTX</span>Slides</a><span class="muted">19 slides · speaker notes</span></div>
+</article></div>
+</section>
+
+<section id="homework">
+  <h2>6. Homework and grading rubrics</h2>
+  <p>Every homework set comes with the <strong>assignment</strong> and a grading <strong>rubric</strong> (Word files). Worked solutions are not posted publicly. Each assignment ends with the AI-use policy and asks for an AI Use Note and reflection whenever AI was used.</p>
+  <p><strong>How the rubrics work.</strong> Each problem is graded out of 100 points. The rubric has (1) a table of point categories, (2) an answer key, and (3) for each category a criteria table (criterion, full-credit evidence, points), with grading notes on partial credit and accepted alternative answers. The point categories for each problem are shown below.</p>
+  <details class="hw" id="hw1">
+<summary><span class="hw-title">Homework 1 – Chapter 1</span><span class="hw-meta">7 problems · due September 10, 2026</span></summary>
+<div class="hw-body">
+  <div class="files"><a class="file" href="assignments/homework%231/NUCL497T_Homework_1.docx"><span class="ext ext-docx">DOCX</span>Assignment</a><a class="file" href="assignments/homework%231/NUCL497T_Homework_1_rubrics.docx"><span class="ext ext-docx">DOCX</span>Rubric</a></div>
+  <ol class="probs"><li><div class="prob"><strong>Problem 1.</strong> Consider Example 1.2 and assume that we only read out loud and hear a poem as we recite. What would be the strength of memorization M?</div><div class="chips"><span class="chip">A. Identification of the modalities <b>40</b></span><span class="chip">B. Model and formula <b>30</b></span><span class="chip">C. Result <b>30</b></span></div></li><li><div class="prob"><strong>Problem 2.</strong> Assume that we only read out loud and hear a poem as we walk. What would be the strength of memorization M?</div><div class="chips"><span class="chip">A. Identification of the modalities <b>40</b></span><span class="chip">B. Formula and calculation <b>30</b></span><span class="chip">C. Result and interpretation <b>30</b></span></div></li><li><div class="prob"><strong>Problem 3.</strong> Assume that we only read out loud and hear a poem as we walk and dance. What would be the strength of memorization M?</div><div class="chips"><span class="chip">A. Identification of the modalities <b>35</b></span><span class="chip">B. Formula and calculation <b>25</b></span><span class="chip">C. Result and interpretation <b>40</b></span></div></li><li><div class="prob"><strong>Problem 4.</strong> If direction matters, that is, &quot;see&quot; reinforces &quot;write&quot; but not vice versa, the strength of memorization M is given by M = n(n - 1). What would be the strength of memorization M in the case of Problem 3? Draw the corresponding fully connected, directed graph.</div><div class="chips"><span class="chip">A. Directed model <b>20</b></span><span class="chip">B. Calculation <b>30</b></span><span class="chip">C. Directed graph <b>50</b></span></div></li><li><div class="prob"><strong>Problem 5.</strong> For a fully connected, directed graph of n nodes, the number of links representing the strength of memorization M is given by M = n(n - 1). What would be M for the case of Example 1.2? Draw the corresponding fully connected, directed graph.</div><div class="chips"><span class="chip">A. Setup <b>20</b></span><span class="chip">B. Calculation <b>30</b></span><span class="chip">C. Directed graph <b>50</b></span></div></li><li><div class="prob"><strong>Problem 6.</strong> Assume that we only read out loud and hear a poem as we walk and dance as described in Problem 3. Draw the graph and find the corresponding matrix representing the problem.</div><div class="chips"><span class="chip">A. Graph <b>30</b></span><span class="chip">B. Matrix definition <b>20</b></span><span class="chip">C. Matrix <b>35</b></span><span class="chip">D. Checks and interpretation <b>15</b></span></div></li><li><div class="prob"><strong>Problem 7.</strong> What would be the matrix representation of the graph in Problem 5?</div><div class="chips"><span class="chip">A. Matrix definition <b>20</b></span><span class="chip">B. Matrix <b>50</b></span><span class="chip">C. Checks and interpretation <b>30</b></span></div></li></ol>
+</div></details><details class="hw" id="hw2">
+<summary><span class="hw-title">Homework 2 – Chapter 2</span><span class="hw-meta">9 problems · due September 24, 2026</span></summary>
+<div class="hw-body">
+  <div class="files"><a class="file" href="assignments/homework%232/NUCL497T_Homework_2.docx"><span class="ext ext-docx">DOCX</span>Assignment</a><a class="file" href="assignments/homework%232/NUCL497T_Homework_2_rubrics.docx"><span class="ext ext-docx">DOCX</span>Rubric</a></div>
+  <ol class="probs"><li><div class="prob"><strong>Problem 1.</strong> Consider the RC circuit shown below, which is a model of an electrically charged membrane, with values from Example 2.2. A membrane element of capacitance C0 and conductance G0 (=1/R0) is normally charged to the resting potential E. Assuming values given in Example 2.2, calculate the time constant of this RC circuit.</div><div class="chips"><span class="chip">A. Model and given values <b>25</b></span><span class="chip">B. Time-constant formula <b>30</b></span><span class="chip">C. Computation <b>35</b></span><span class="chip">D. Interpretation <b>10</b></span></div></li><li><div class="prob"><strong>Problem 2.</strong> Consider the RC circuit shown below with values from Example 2.2. How much time is needed for the membrane to return to equilibrium?</div><div class="chips"><span class="chip">A. Relaxation model <b>25</b></span><span class="chip">B. Decay of the deviation <b>30</b></span><span class="chip">C. Answer <b>35</b></span><span class="chip">D. Interpretation <b>10</b></span></div></li><li><div class="prob"><strong>Problem 3.</strong> If the circuit of Problem 1 is opened after it has reached steady state due to a constant voltage E, how long will it take before the current through the capacitor C goes to zero?</div><div class="chips"><span class="chip">A. Steady state <b>30</b></span><span class="chip">B. Interpretation and reasoning <b>40</b></span><span class="chip">C. Answer <b>20</b></span><span class="chip">D. Recognition of the alternative <b>10</b></span></div></li><li><div class="prob"><strong>Problem 4.</strong> Develop a simplified equivalent circuit for the circuit shown in Figure 2.7(a).</div><div class="chips"><span class="chip">A. Reading the circuit of Figure 2.7(a) <b>20</b></span><span class="chip">B. Circuit equation <b>20</b></span><span class="chip">C. Reduction to one branch <b>40</b></span><span class="chip">D. Properties and validity <b>20</b></span></div></li><li><div class="prob"><strong>Problem 5.</strong> Computations on Example 2.3</div><div class="chips"><span class="chip">A. Neuron model <b>20</b></span><span class="chip">B. Dividing line <b>30</b></span><span class="chip">C. Numerical computation <b>35</b></span><span class="chip">D. Linear separability <b>15</b></span></div></li><li><div class="prob"><strong>Problem 6.</strong> Computations on Example 2.4</div><div class="chips"><span class="chip">A. Network structure <b>15</b></span><span class="chip">B. Hidden-layer dividing lines <b>20</b></span><span class="chip">C. Output neuron as AND <b>20</b></span><span class="chip">D. Numerical forward pass <b>30</b></span><span class="chip">E. Extension to more neurons <b>15</b></span></div></li><li><div class="prob"><strong>Problem 7.</strong> Computations on Example 2.5</div><div class="chips"><span class="chip">A. POSET definition <b>15</b></span><span class="chip">B. Set and relation <b>20</b></span><span class="chip">C. Verification of the properties <b>30</b></span><span class="chip">D. Matrix representation <b>15</b></span><span class="chip">E. Hasse diagram and interpretation <b>20</b></span></div></li><li><div class="prob"><strong>Problem 8.</strong> Consider a divisibility relation on the set of natural numbers S = {1,2,3,4,5,6} a. Is it a POSET? b. If it is a POSET, what is the Hasse diagram?</div><div class="chips"><span class="chip">A. The relation <b>15</b></span><span class="chip">B. Part a: POSET properties <b>40</b></span><span class="chip">C. Part b: Hasse diagram <b>35</b></span><span class="chip">D. Interpretation <b>10</b></span></div></li><li><div class="prob"><strong>Problem 9.</strong> Collective behavior out of local rules: How can ants concentrate a distributed number of bread crumbs (see also Problem 6 in Chapter 3).</div><div class="chips"><span class="chip">A. Local rules <b>30</b></span><span class="chip">B. Mechanism of concentration <b>35</b></span><span class="chip">C. Collection at the nest <b>20</b></span><span class="chip">D. Collective intelligence <b>15</b></span></div></li></ol>
+</div></details><details class="hw" id="hw3">
+<summary><span class="hw-title">Homework 3 – Chapter 5</span><span class="hw-meta">2 problems · due October 8, 2026</span></summary>
+<div class="hw-body">
+  <div class="files"><a class="file" href="assignments/homework%233/NUCL497T_Homework_3.docx"><span class="ext ext-docx">DOCX</span>Assignment</a><a class="file" href="assignments/homework%233/NUCL497T_Homework_3_rubrics.docx"><span class="ext ext-docx">DOCX</span>Rubric</a></div>
+  <ol class="probs"><li><div class="prob"><strong>Problem 1.</strong> If a neural network doesn’t train to a desired error goal, what could be the cause and what should be done? If a network doesn’t meet the test error criterion, what could be the cause and what should be done?</div><div class="chips"><span class="chip">A. Framing and diagnosis <b>15</b></span><span class="chip">B. Causes of not reaching the training error goal <b>30</b></span><span class="chip">C. Remedies for the training failure <b>20</b></span><span class="chip">D. Causes of not meeting the test error criterion <b>20</b></span><span class="chip">E. Remedies for the test failure <b>15</b></span></div></li><li><div class="prob"><strong>Problem 2.</strong> Compare and contrast standard backpropagation in CNN, RNN, and Transformer networks. Briefly discuss theory, performance, and for what problem types to use each.</div><div class="chips"><span class="chip">A. Common backpropagation core <b>15</b></span><span class="chip">B. CNN theory <b>15</b></span><span class="chip">C. RNN theory <b>20</b></span><span class="chip">D. Transformer theory <b>15</b></span><span class="chip">E. Performance comparison <b>20</b></span><span class="chip">F. Problem types <b>15</b></span></div></li></ol>
+</div></details><details class="hw" id="hw4" open>
+<summary><span class="hw-title">Homework 4 – Chapter 5</span><span class="hw-meta">2 problems · Chapter 5</span></summary>
+<div class="hw-body">
+  <div class="files"><a class="file" href="assignments/homework%234/NUCL497T_Homework_4.docx"><span class="ext ext-docx">DOCX</span>Assignment</a><a class="file" href="assignments/homework%234/NUCL497T_Homework_4_rubrics.docx"><span class="ext ext-docx">DOCX</span>Rubric</a></div>
+  <ol class="probs"><li><div class="prob"><strong>Problem 1.</strong> The following is a single-layer nonlinear neural network. Derive the update equations. What are the next two outputs, error terms, and weight updates if the learning rate is 1.0? How could learning be speeded up?</div><div class="chips"><span class="chip">A. Problem setup <b>10</b></span><span class="chip">B. Derivation of the update equations (chain rule and δ) <b>30</b></span><span class="chip">C. Iteration 1 <b>20</b></span><span class="chip">D. Iteration 2 <b>20</b></span><span class="chip">E. Interpretation and speeding up learning <b>20</b></span></div></li><li><div class="prob"><strong>Problem 2.</strong> The following is a single-layer linear network. What are the next two outputs, error terms, and weight and bias updates if the learning rate is 0.05? Derive the update equations. Analyze the learning behavior.</div><div class="chips"><span class="chip">A. Problem setup <b>10</b></span><span class="chip">B. Derivation of the update equations (chain rule and δ) <b>30</b></span><span class="chip">C. Iteration 1 <b>20</b></span><span class="chip">D. Iteration 2 <b>20</b></span><span class="chip">E. Analysis of the learning behavior <b>20</b></span></div></li></ol>
+</div></details><details class="hw" id="hw5">
+<summary><span class="hw-title">Homework 5 – Chapter 6</span><span class="hw-meta">7 problems · due November 6, 2026</span></summary>
+<div class="hw-body">
+  <div class="files"><a class="file" href="assignments/homework%235/NUCL497T_Homework_5.docx"><span class="ext ext-docx">DOCX</span>Assignment</a><a class="file" href="assignments/homework%235/NUCL497T_Homework_5_rubrics.docx"><span class="ext ext-docx">DOCX</span>Rubric</a></div>
+  <ol class="probs"><li><div class="prob"><strong>Problem 3.</strong> Explain how deep neural networks extrapolate outside of the training space. What types of outputs can be expected? What can these outputs tell us?</div><div class="chips"><span class="chip">A. Interpolation versus extrapolation <b>25</b></span><span class="chip">B. How the network extrapolates <b>25</b></span><span class="chip">C. Types of outputs <b>25</b></span><span class="chip">D. What the outputs tell us <b>25</b></span></div></li><li><div class="prob"><strong>Problem 5.</strong> Explain what Transformers are. What types of networks do they pertain to? What do they do with encodings in LLMs?</div><div class="chips"><span class="chip">A. What a Transformer is <b>33</b></span><span class="chip">B. Network types <b>25</b></span><span class="chip">C. Encodings in LLMs <b>42</b></span></div></li><li><div class="prob"><strong>Problem 6.</strong> Multilayer perceptrons may not be as well suited for safety-critical classification tasks as convolutional neural networks are. Explain why.</div><div class="chips"><span class="chip">A. Limitations of MLPs <b>50</b></span><span class="chip">B. CNN mechanisms <b>33</b></span><span class="chip">C. Link to safety <b>17</b></span></div></li><li><div class="prob"><strong>Problem 7.</strong> Name the choices that need to be made when designing and training a multi-layer perceptron. How are these relevant to Transformers?</div><div class="chips"><span class="chip">A. MLP design choices <b>50</b></span><span class="chip">B. Transformers contain MLPs <b>17</b></span><span class="chip">C. Mapping to Transformers <b>25</b></span><span class="chip">D. Extra choices or shared trade-offs <b>8</b></span></div></li><li><div class="prob"><strong>Problem 8.</strong> In the recurrent neural network of Figure 6.5, the feedback of both loops comes into action at time 1. If the feedback from the output neuron does not come into action until time 2, how will the equations (6.4-3) through (6.4-15) change?</div><div class="chips"><span class="chip">A. The change and the unchanged equations <b>33</b></span><span class="chip">B. New outputs for a general activation <b>40</b></span><span class="chip">C. Unity-function forms <b>27</b></span></div></li><li><div class="prob"><strong>Problem 9.</strong> Derive the backpropagation algorithm for the simple recurrent neural network shown in Figure 6.5(b) using the approach we presented in Chapter 5 (Section 5.1).</div><div class="chips"><span class="chip">A. Forward model, error and learning rule <b>28</b></span><span class="chip">B. Output-layer weights <b>24</b></span><span class="chip">C. Hidden-layer weights <b>24</b></span><span class="chip">D. Dependence through time <b>16</b></span><span class="chip">E. Algorithm or check <b>8</b></span></div></li><li><div class="prob"><strong>Problem 10.</strong> In the operation of a convolutional neural network, how may changes in ReLU and changes in learning constants influence the time required to train a deep neural network?</div><div class="chips"><span class="chip">A. ReLU and training time <b>42</b></span><span class="chip">B. Changes in ReLU <b>17</b></span><span class="chip">C. Learning constants <b>41</b></span></div></li></ol>
+</div></details><details class="hw" id="hw6">
+<summary><span class="hw-title">Homework 6 – Chapter 7</span><span class="hw-meta">6 problems · due November 13, 2026</span></summary>
+<div class="hw-body">
+  <div class="files"><a class="file" href="assignments/homework%236/NUCL497T_Homework_6.docx"><span class="ext ext-docx">DOCX</span>Assignment</a><a class="file" href="assignments/homework%236/NUCL497T_Homework_6_rubrics.docx"><span class="ext ext-docx">DOCX</span>Rubric</a></div>
+  <ol class="probs"><li><div class="prob"><strong>Problem 1.</strong> The fitness function is very important in the use of Genetic Algorithms. Discuss at least 3 different methods that may be used for selecting an appropriate fitness function.</div><div class="chips"><span class="chip">A. Three methods for selecting a fitness function <b>75</b></span><span class="chip">B. Appropriateness and example <b>25</b></span></div></li><li><div class="prob"><strong>Problem 2.</strong> Using the information found in Table 7.2, carry the reproduction, crossover, and mutation process through another cycle. Is there improvement or deterioration in the “fitness” of the chromosomes? If so, why? If not, why?</div><div class="chips"><span class="chip">A. Starting pool and reproduction <b>30</b></span><span class="chip">B. Crossover and mutation <b>30</b></span><span class="chip">C. Evaluation and selection <b>27</b></span><span class="chip">D. Conclusion <b>13</b></span></div></li><li><div class="prob"><strong>Problem 3.</strong> Another fitness function for Example 7.1 is f<sub>i</sub>(x) = 1 − y<sub>i</sub>(x)/2.71. The denominator 2.71 is y<sub>i</sub>(x) at x = 31, the largest value of x for a 5-bit string. Evaluate f<sub>i</sub>(x) and f<sub>i</sub>(x)** in Table 7.2. Are the new genes selected the same? Explain why.</div><div class="chips"><span class="chip">A. New fitness values and selection <b>48</b></span><span class="chip">B. Same genes or not <b>36</b></span><span class="chip">C. What differs <b>16</b></span></div></li><li><div class="prob"><strong>Problem 4.</strong> Initialization produces an initial population of random binary strings. Each position in a string carries a weight that is a power of two. For the string 0 1 1 1 0 1 1 0 1 with weights …, 8, 4, 2, 1, complete the weights to the left of weight 8.</div><div class="chips"><span class="chip">A. Missing weights <b>60</b></span><span class="chip">B. Rule <b>40</b></span></div></li><li><div class="prob"><strong>Problem 5.</strong> Any string can be converted to its decimal equivalent by adding the weights over the 1’s. What is the decimal equivalent of the string shown in Problem 4?</div><div class="chips"><span class="chip">A. Work <b>30</b></span><span class="chip">B. Decimal value <b>70</b></span></div></li><li><div class="prob"><strong>Problem 6.</strong> Find the decimal values of the following population (comprised of six strings): s1 = 011010,   s2 = 001011,   s3 = 110110,   s4 = 010011,   s5 = 100111,   s6 = 010110</div><div class="chips"><span class="chip">A. Decimal values <b>90</b></span><span class="chip">B. Work <b>10</b></span></div></li></ol>
+</div></details><details class="hw" id="hw7">
+<summary><span class="hw-title">Homework 7 – Chapter 8</span><span class="hw-meta">8 problems · due November 20, 2026</span></summary>
+<div class="hw-body">
+  <div class="files"><a class="file" href="assignments/homework%237/NUCL497T_Homework_7.docx"><span class="ext ext-docx">DOCX</span>Assignment</a><a class="file" href="assignments/homework%237/NUCL497T_Homework_7_rubrics.docx"><span class="ext ext-docx">DOCX</span>Rubric</a></div>
+  <ol class="probs"><li><div class="prob"><strong>Problem 1.</strong> Suppose that you have a six-legged small robot emulating an ant. It is 100 meters away from its anthill and wants to get back. How can it do it?</div><div class="chips"><span class="chip">A. Problem setup and assumptions <b>10</b></span><span class="chip">B. Biological inspiration <b>20</b></span><span class="chip">C. Robot implementation <b>25</b></span><span class="chip">D. Worked example <b>20</b></span><span class="chip">E. Error handling and final approach <b>25</b></span></div></li><li><div class="prob"><strong>Problem 2.</strong> If two six-legged robots forage for food, and can only carry 2 loads of food comparable in size to their bodies, how can they bring food back to the anthill? (See Problem 13 in Chapter 7.)</div><div class="chips"><span class="chip">A. Problem setup and assumptions <b>10</b></span><span class="chip">B. Foraging strategy <b>30</b></span><span class="chip">C. Cooperation between the two robots <b>25</b></span><span class="chip">D. Transport-time estimate <b>20</b></span><span class="chip">E. Interpretation <b>15</b></span></div></li><li><div class="prob"><strong>Problem 3.</strong> A certain ant colony needs to relocate. They send a group of scouts to find a suitable location. How can they communicate their message of location back to the anthill?</div><div class="chips"><span class="chip">A. Problem setup <b>10</b></span><span class="chip">B. Biological mechanisms <b>30</b></span><span class="chip">C. Robot communication design <b>30</b></span><span class="chip">D. Collective decision <b>20</b></span><span class="chip">E. Interpretation <b>10</b></span></div></li><li><div class="prob"><strong>Problem 4.</strong> A bipedal robot is equipped with sensors and effectors in order to play baseball. Assuming that the ball’s mass is 0.145 kg and that the baseball bat held by the robot has an elastic collision over a very short time interval, what would be the maximum force on the bat that the robot has to be able to withstand? Please state all assumptions clearly.</div><div class="chips"><span class="chip">A. Assumptions <b>20</b></span><span class="chip">B. Physics principles <b>20</b></span><span class="chip">C. Calculation <b>35</b></span><span class="chip">D. Sensitivity or alternative case <b>10</b></span><span class="chip">E. Interpretation and design <b>15</b></span></div></li><li><div class="prob"><strong>Problem 5.</strong> A bipedal robot is playing goalkeeper in robot soccer. What is the maximum momentum that it should be able to withstand in a penalty shot? Please state all assumptions clearly.</div><div class="chips"><span class="chip">A. Assumptions <b>20</b></span><span class="chip">B. Physics principles <b>20</b></span><span class="chip">C. Calculation <b>30</b></span><span class="chip">D. Force and robot response <b>20</b></span><span class="chip">E. Interpretation <b>10</b></span></div></li><li><div class="prob"><strong>Problem 6.</strong> A haptic robotic arm is used for repair in space. What is the maximum impulse it should exert on the object to be repaired without altering its trajectory? This is a problem where the smoothness of touch exerted by the robotic arm is an important constraint. Please state your assumptions.</div><div class="chips"><span class="chip">A. Assumptions <b>20</b></span><span class="chip">B. Physics principles <b>25</b></span><span class="chip">C. Calculation <b>25</b></span><span class="chip">D. Smoothness of touch <b>20</b></span><span class="chip">E. Interpretation <b>10</b></span></div></li><li><div class="prob"><strong>Problem 7.</strong> A swarm of 12 drones directed by AI/ML is supervising a corn field of 5000 acres measuring moisture, temperature, and various other ambient and soil parameters. Outline an architecture of sensors to effectively monitor plant growth.</div><div class="chips"><span class="chip">A. Problem scope <b>10</b></span><span class="chip">B. Ground sensing layer <b>25</b></span><span class="chip">C. Aerial sensing layer <b>25</b></span><span class="chip">D. Communication, computing and coordination <b>25</b></span><span class="chip">E. Link to plant growth <b>15</b></span></div></li><li><div class="prob"><strong>Problem 8.</strong> What kind of ML would be needed to enable the 12 drone swarm to estimate corn yield dynamically (say every day or week)?</div><div class="chips"><span class="chip">A. Problem framing <b>10</b></span><span class="chip">B. Inputs and features <b>20</b></span><span class="chip">C. ML methods <b>40</b></span><span class="chip">D. Dynamic update and evaluation <b>20</b></span><span class="chip">E. Worked estimate <b>10</b></span></div></li></ol>
+</div></details>
+</section>
+
+<section id="project">
+  <h2>7. Group project</h2>
+  <h3>Project proposal (20% of the grade) – grading rubric <span class="muted">(due October 31 · 10 points)</span></h3>
+  <div class="crit"><div><b>2</b>Problem and motivation</div><div><b>2</b>Data plan</div><div><b>2</b>Proposed ML approach</div><div><b>2</b>Expected outcomes and feasibility</div><div><b>2</b>Clarity and organization</div></div>
+  <div class="files"><a class="file" href="projects/proposals/Group_Project_Proposal_Grading_Rubric.pdf"><span class="ext ext-pdf">PDF</span>Proposal grading rubric</a></div>
+  <h3>Initial results report (20% of the grade) – grading rubric <span class="muted">(due November 17 · 100 points)</span></h3>
+  <div class="crit"><div><b>15</b>Introduction and problem statement</div><div><b>20</b>Data</div><div><b>20</b>Methodology</div><div><b>25</b>Initial results</div><div><b>10</b>Discussion and next steps</div><div><b>10</b>Clarity, organization and format</div></div>
+  <div class="files"><a class="file" href="projects/Initial-results/Group_Project_Initial_Results_Grading_Rubric.pdf"><span class="ext ext-pdf">PDF</span>Initial results grading rubric</a></div>
+</section>
+
+<section id="ai-integration">
+  <h2>8. How AI was integrated into the course</h2>
+  <p>The redesign keeps the core textbook problems and adds structured, disclosed AI use. Students solve problems by hand, use AI as a tutor or checker, audit what it returns, and report the result in an AI Use Note.</p>
+  <h3>Delivered by December 2026</h3>
+  <ul>
+    <li>Final syllabus with a clear AI-use, citation, reflection and academic-integrity policy.</li>
+    <li>7 complete homework packages (assignment, worked solution and rubric), each with the AI-use policy and an AI Use Note requirement.</li>
+    <li>23 lecture modules covering all 14 chapters, including dedicated lectures on Transformers and large language models, explainable AI, and human–AI interaction.</li>
+    <li>Group-project grading rubrics.</li>
+  </ul>
+</section>
+
+<section id="ai-tools">
+  <h2>9. AI tools</h2>
+  <p>No custom AI tool was built for this course. Students use publicly available generative-AI platforms of their choice under the policy in Section 3, with disclosure in an AI Use Note.</p>
+</section>
+</main>
+</div>
+<footer>NUCL 497T · The Fundamentals of Artificial and Natural Intelligence · Lefteri H. Tsoukalas, Ph.D. &amp; Konstantinos Vasili, Ph.D. · Purdue University, Fall 2026</footer>
+</body>
+</html>
