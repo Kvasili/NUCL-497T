@@ -33,7 +33,9 @@ NUCL-AI-CourseDev-2026/
   projects/                       group project materials
     proposals/                    project proposal instructions and grading rubric
     Initial-results/              initial results instructions and grading rubric
-    final-presentations/          final project instructions and presentation rubric
+    Final_Paper_Grading_Rubric.pdf   final conference paper grading rubric
+    final-reports/                final project instructions, presentation rubric, ANS template
+      reports/                    the groups' final ANS-style papers (.pdf) and slides (.pptx)
 ```
 
 The `assignments/` folder is the "homework" folder of the requested layout.
